@@ -21,6 +21,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #include "Player.h"
 #include <random>
 #include <ctime>
+#include "Platform.h"
 
 using namespace std;
 
@@ -59,7 +60,7 @@ void Player::addExperience(int experience) {
 		_defense += 5;
 		_health += 10;
 		_level++;
-		system("PAUSE");
+		pauseGame();
 	}
 }
 

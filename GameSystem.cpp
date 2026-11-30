@@ -20,7 +20,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 #include "GameSystem.h"
 #include <iostream>
-#include <conio.h>
+#include "Platform.h"
 
 
 
@@ -32,7 +32,7 @@ GameSystem::GameSystem(string levelFile)
 	_level.load(levelFile, _player);
 	
 
-	system("PAUSE");
+	pauseGame();
 }
 
 void GameSystem::playGame() {
@@ -51,7 +51,7 @@ void GameSystem::playGame() {
 void GameSystem::playerMove() {
 	char input;
 	printf("Move with WASD. K to quit.\n");
-	input = _getch();
+	input = getKey();
 
 	_level.movePlayer(input, _player);
 }

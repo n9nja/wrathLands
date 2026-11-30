@@ -21,7 +21,6 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #include <iostream>
 #include <cstdlib>
 #include <string>
-#include <conio.h>
 #include <random>
 #include <ctime>
 #include <string>
