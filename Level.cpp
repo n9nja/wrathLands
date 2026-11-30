@@ -22,6 +22,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #include <fstream>
 #include <iostream>
 #include <cstdio>
+#include "Platform.h"
 
 using namespace std;
 
@@ -36,7 +37,7 @@ void Level::load(string fileName, Player &player)
 	file.open(fileName);
 	if (file.fail()) {
 		perror(fileName.c_str());
-		system("PAUSE");
+		pauseGame();
 		exit(1);
 	}
 
@@ -245,7 +246,7 @@ void Level::battleMonster(Player &player, int targetX, int targetY)
 				i--;
 
 				player.addExperience(attackResult);
-				system("PAUSE");
+				pauseGame();
 
 				return;
 			}
@@ -260,12 +261,12 @@ void Level::battleMonster(Player &player, int targetX, int targetY)
 				setTile(playerX, playerY, 'x');
 				print();
 				printf("YOU DEAD\n");
-				system("PAUSE");
+				pauseGame();
 
 				exit(0);
 			}
 
-			system("PAUSE");
+			pauseGame();
 			return;
 		}
 	}
